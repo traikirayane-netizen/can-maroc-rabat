@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maillots & Drapeaux CAN Maroc - Livraison Rabat</title>
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 15px;
+        }
+        
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #006233 0%, #C1272D 100%);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 98, 51, 0.2);
+        }
+        
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        /* PRODUITS */
+        .produits {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .produit {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid #e0e0e0;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .produit:hover {
+            transform: translateY(-5px);
+            border-color: #006233;
+        }
+        
+        .produit.special {
+            border: 3px solid #C1272D;
+            position: relative;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #C1272D;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .produit h2 {
+            color: #006233;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .prix {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #C1272D;
+            margin: 15px 0;
+        }
+        
+        .prix span.ancien {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 10px;
+        }
+        
+        .economie {
+            color: #C1272D;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: #FFEBEE;
+            padding: 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        /* BOUTONS WHATSAPP */
+        .btn-whatsapp {
+            display: block;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #1DA851;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .btn-whatsapp.special {
+            background-color: #C1272D;
+            box-shadow: 0 4px 10px rgba(193, 39, 45, 0.3);
+        }
+        
+        .btn-whatsapp.special:hover {
+            background-color: #A02025;
+        }
+        
+        .btn-whatsapp i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* INFORMATIONS */
+        .infos {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #006233;
+        }
+        
+        .infos h3 {
+            color: #006233;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .info-item i {
+            color: #006233;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            min-width: 25px;
+        }
+        
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+        
+        .contact-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        /* RESPONSIVE */
+        @media (min-width: 768px) {
+            .produits {
+                flex-direction: row;
+                max-width: 1000px;
+            }
+            
+            .produit {
+                flex: 1;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .produit {
+                padding: 20px;
+            }
+            
+            .prix {
+                font-size: 2.2rem;
+            }
+            
+            .btn-whatsapp {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- EN-TÊTE -->
+    <header>
+        <h1>🇲🇦 MAILLOTS & DRAPEAUX CAN MAROC 2024</h1>
+        <p>Livraison Express à Rabat • Paiement Cash à la Livraison</p>
+    </header>
+    
+    <!-- PRODUITS -->
+    <div class="produits">
+        <!-- MAILLOT -->
+        <div class="produit">
+            <h2>MAILLOT MAROC CAN</h2>
+            <div class="prix">150 DH</div>
+            <p>Maillot officiel supporter • Taille unique • Qualité premium</p>
+            <a href="https://wa.me/212623380999?text=Bonjour!%20Je%20souhaite%20commander%20le%20MAILLOT%20Maroc%20CAN%20%C3%A0%20150DH%20-%20Livraison%20Rabat" 
+               class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> COMMANDER SUR WHATSAPP
+            </a>
+        </div>
+        
+        <!-- DRAPEAU -->
+        <div class="produit">
+            <h2>DRAPEAU MAROC</h2>
+            <div class="prix">60 DH</div>
+            <p>Drapeau 1.5m x 1m • Tissu résistant • Couleurs vives</p>
+            <a href="https://wa.me/212623380999?text=Bonjour!%20Je%20souhaite%20commander%20le%20DRAPEAU%20Maroc%20%C3%A0%2060DH%20-%20Livraison%20Rabat" 
+               class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> COMMANDER SUR WHATSAPP
+            </a>
+        </div>
+        
+        <!-- PACK SPÉCIAL -->
+        <div class="produit special">
+            <div class="badge">OFFRE SPÉCIALE</div>
+            <h2>🎁 PACK SUPPORTEUR COMPLET</h2>
+            <div class="prix">
+                <span class="ancien">210 DH</span>200 DH
+            </div>
+            <p class="economie">ÉCONOMISEZ 10 DH</p>
+            <p>Maillot + Drapeau + Livraison Prioritaire</p>
+            <a href="https://wa.me/212623380999?text=Bonjour!%20Je%20souhaite%20commander%20le%20PACK%20Supporteur%20Complet%20%C3%A0%20200DH%20-%20Livraison%20Rabat" 
+               class="btn-whatsapp special" target="_blank">
+                <i class="fas fa-gift"></i> COMMANDER LE PACK
+            </a>
+        </div>
+    </div>
+    
+    <!-- INFORMATIONS -->
+    <div class="infos">
+        <h3>📍 LIVRAISON À RABAT</h3>
+        
+        <div class="info-item">
+            <i class="fas fa-shipping-fast"></i>
+            <div>
+                <strong>Livraison Express</strong><br>
+                Sous 24h dans Rabat
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <i class="fas fa-money-bill-wave"></i>
+            <div>
+                <strong>Paiement Cash</strong><br>
+                Payez seulement à la réception
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+                <strong>Zones de livraison</strong><br>
+                Agdal, Hay Riad, Centre Ville, Hassan, Takaddoum...
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+                <strong>Contact WhatsApp</strong><br>
+                06 23 38 09 99 (réponse en 5 min)
+            </div>
+        </div>
+    </div>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="contact-whatsapp">
+            <i class="fab fa-whatsapp"></i> COMMANDEZ DIRECTEMENT : 06 23 38 09 99
+        </div>
+        <p>© 2024 Supporters CAN Maroc - Livraison exclusive à Rabat</p>
+        <p>Site optimisé pour mobile • Commandes via WhatsApp uniquement</p>
+    </footer>
+    
+    <!-- BOUTON WHATSAPP FLOAT -->
+    <a href="https://wa.me/212623380999?text=Bonjour!%20J'ai%20une%20question%20sur%20vos%20produits%20CAN" 
+       class="btn-whatsapp" 
+       style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1000;"
+       target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script>
+        // Message de bienvenue
+        console.log("🚀 Site CAN Maroc prêt !");
+        
+        // Confirmation de clic sur bouton WhatsApp
+        document.querySelectorAll('.btn-whatsapp').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert("WhatsApp va s'ouvrir pour confirmer votre commande !");
+            });
+        });
+        
+        // Affichage dynamique de l'heure
+        function updateTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const deliveryTime = hours < 16 ? "Aujourd'hui" : "Demain matin";
+            document.querySelector('.info-item:nth-child(1) div').innerHTML = 
+                `<strong>Livraison Express</strong><br>Sous 24h dans Rabat • ${deliveryTime}`;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 60000); // Met à jour chaque minute
+    </script>
+</body>
+</html>
